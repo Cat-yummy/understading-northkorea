@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>북한 이해를 위한 특수 안경</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* 폰트 및 모바일 최적화 스타일 */
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f3f4f6; }
+        .hide-on-capture { transition: opacity 0.2s; }
+    </style>
+</head>
+<body class="p-2 sm:p-6 text-gray-800">
+
+    <!-- 상단 헤더 & 설명 (캡처 시 제외됨) -->
+    <div class="max-w-4xl mx-auto mb-4 text-center hide-on-capture bg-white p-4 rounded-xl shadow-sm">
+        <h1 class="text-2xl font-black mb-2"><i class="fa-solid fa-glasses mr-2"></i>북한 이해 특수 안경</h1>
+        <p class="text-sm text-gray-600 mb-4">빈칸을 터치하여 사진을 넣고 글을 작성하세요.<br>완성 후 아래 버튼을 눌러 이미지를 퀴즈앤에 올려주세요!</p>
+        <button onclick="saveAsImage()" class="bg-gray-800 text-white px-6 py-3 rounded-full font-bold shadow-lg hover:bg-gray-700 active:scale-95 transition-transform w-full sm:w-auto">
+            <i class="fa-solid fa-download mr-2"></i>완성된 화면 이미지로 저장하기
+        </button>
+    </div>
+
+    <!-- 캡처 영역 (이 부분만 이미지로 저장됨) -->
+    <div id="capture-area" class="max-w-4xl mx-auto bg-gray-100 p-2 sm:p-4 rounded-2xl relative">
+        
+        <div class="text-center mb-6 pt-4 hidden sm:block" id="capture-title" style="display: none;">
+            <h1 class="text-3xl font-black text-gray-800"><i class="fa-solid fa-glasses mr-2"></i>북한 이해를 위한 특수 안경</h1>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-6 items-center">
+            
+            <!-- 왼쪽 렌즈 (빨강 - 경계) -->
+            <div class="w-full lg:w-2/5 bg-red-50 border-8 border-red-500 rounded-3xl p-4 shadow-xl">
+                <div class="text-center mb-3">
+                    <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">왼쪽 렌즈 (경계)</span>
+                    <h2 class="text-xl font-black text-red-900 mt-2">경계의 대상</h2>
+                    <p class="text-red-700 text-xs">도발, 인권 침해 등</p>
+                </div>
+                
+                <!-- 사진 업로드 영역 -->
+                <div class="aspect-video bg-white rounded-lg border-2 border-dashed border-red-300 relative flex items-center justify-center mb-3 overflow-hidden cursor-pointer" onclick="document.getElementById('left-upload').click()">
+                    <img id="left-preview" class="hidden w-full h-full object-cover z-10" />
+                    <div id="left-placeholder" class="text-red-400 text-center flex flex-col items-center">
+                        <i class="fa-solid fa-camera text-2xl mb-1 hide-on-capture"></i>
+                        <span class="text-sm font-bold hide-on-capture">사진 터치하여 넣기</span>
+                    </div>
+                    <input type="file" id="left-upload" accept="image/*" class="hidden" onchange="previewImage(this, 'left-preview', 'left-placeholder')">
+                </div>
+
+                <!-- 텍스트 입력 -->
+                <textarea class="w-full h-24 p-3 rounded-lg border border-red-200 text-sm focus:outline-none focus:border-red-500 resize-none" placeholder="북한 정권의 위협적인 모습에 대해 적어보세요."></textarea>
+            </div>
+
+            <!-- 가운데 안경테 (균형) -->
+            <div class="w-full lg:w-1/5 bg-gray-800 rounded-xl p-4 shadow-xl border-4 border-gray-900 relative z-10 my-2 lg:my-0">
+                <div class="text-center mb-2">
+                    <span class="text-gray-400 text-[10px] font-bold tracking-widest">안경테 브릿지</span>
+                    <h2 class="text-lg font-black text-white">균형 있는 관점</h2>
+                </div>
+                <p class="text-gray-400 text-[11px] text-center mb-2 break-keep">우리는 북한을 어떻게 바라봐야 할까요?</p>
+                <textarea class="w-full h-20 p-2 bg-white rounded-md text-sm border-2 border-gray-500 text-center font-bold focus:outline-none resize-none" placeholder="나만의 문장으로 정리해보기"></textarea>
+            </div>
+
+            <!-- 오른쪽 렌즈 (파랑 - 협력) -->
+            <div class="w-full lg:w-2/5 bg-blue-50 border-8 border-blue-500 rounded-3xl p-4 shadow-xl">
+                <div class="text-center mb-3">
+                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">오른쪽 렌즈 (협력)</span>
+                    <h2 class="text-xl font-black text-blue-900 mt-2">협력의 대상</h2>
+                    <p class="text-blue-700 text-xs">이산가족, 북한 주민 등</p>
+                </div>
+                
+                <!-- 사진 업로드 영역 -->
+                <div class="aspect-video bg-white rounded-lg border-2 border-dashed border-blue-300 relative flex items-center justify-center mb-3 overflow-hidden cursor-pointer" onclick="document.getElementById('right-upload').click()">
+                    <img id="right-preview" class="hidden w-full h-full object-cover z-10" />
+                    <div id="right-placeholder" class="text-blue-400 text-center flex flex-col items-center">
+                        <i class="fa-solid fa-camera text-2xl mb-1 hide-on-capture"></i>
+                        <span class="text-sm font-bold hide-on-capture">사진 터치하여 넣기</span>
+                    </div>
+                    <input type="file" id="right-upload" accept="image/*" class="hidden" onchange="previewImage(this, 'right-preview', 'right-placeholder')">
+                </div>
+
+                <!-- 텍스트 입력 -->
+                <textarea class="w-full h-24 p-3 rounded-lg border border-blue-200 text-sm focus:outline-none focus:border-blue-500 resize-none" placeholder="북한 주민과 왜 협력하고 연대해야 하는지 적어보세요."></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        // 사진 미리보기 기능
+        function previewImage(input, previewId, placeholderId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    document.getElementById(placeholderId).classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 이미지로 저장하기 기능 (스마트폰 사진첩에 저장)
+        function saveAsImage() {
+            // 다운로드 중 버튼 텍스트 변경
+            const btn = document.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>이미지 만드는 중...';
+            
+            // 캡처 전 세팅 (테두리 등 정리)
+            const captureArea = document.getElementById('capture-area');
+            const title = document.getElementById('capture-title');
+            const hideElements = document.querySelectorAll('.hide-on-capture');
+            
+            title.style.display = 'block'; // 캡처본에만 제목 표시
+            hideElements.forEach(el => el.style.opacity = '0'); // 카메라 아이콘 숨기기
+            captureArea.classList.add('bg-white'); // 캡처 배경색 통일
+
+            // 렌더링 후 다운로드
+            setTimeout(() => {
+                html2canvas(captureArea, {
+                    scale: 2, // 화질 좋게 설정
+                    backgroundColor: '#ffffff'
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = '북한이해_나의안경.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    // 캡처 후 원상복구
+                    title.style.display = 'none';
+                    hideElements.forEach(el => el.style.opacity = '1');
+                    captureArea.classList.remove('bg-white');
+                    btn.innerHTML = originalText;
+                    
+                    alert('사진첩(다운로드 폴더)에 이미지가 저장되었습니다! 퀴즈앤에 업로드해 주세요.');
+                });
+            }, 300);
+        }
+    </script>
+</body>
+</html>
